@@ -1,0 +1,106 @@
+{
+  "executed_at_utc": "2026-12-31T22:03:38.059922+00:00",
+  "elapsed_seconds": 7.44,
+  "cloud_simulation": {
+    "endpoint": "http://localstack:4566",
+    "region": "ap-southeast-1",
+    "s3_bucket": "ptxyz-mining-datalake",
+    "s3_raw_objects": [
+      {
+        "key": "raw/dataset_alat_berat_dw.csv",
+        "size_bytes": 203458
+      },
+      {
+        "key": "raw/dataset_production.csv",
+        "size_bytes": 239571
+      },
+      {
+        "key": "raw/dataset_transaksi.csv",
+        "size_bytes": 214902
+      }
+    ],
+    "lambda": {
+      "function_name": "ptxyz-s3-dq-validator",
+      "arn": "arn:aws:lambda:ap-southeast-1:000000000000:function:ptxyz-s3-dq-validator",
+      "invoke_result": {
+        "statusCode": 200,
+        "status": "VALIDATED",
+        "bucket": "ptxyz-mining-datalake",
+        "checked_files_count": 3,
+        "files": [
+          "raw/dataset_alat_berat_dw.csv",
+          "raw/dataset_production.csv",
+          "raw/dataset_transaksi.csv"
+        ],
+        "message": "PT XYZ S3 landing files verified by LocalStack Lambda"
+      }
+    },
+    "eventbridge": {
+      "rule_name": "ptxyz-daily-etl-schedule",
+      "rule_arn": "arn:aws:events:ap-southeast-1:000000000000:rule/ptxyz-daily-etl-schedule",
+      "schedule": "rate(1 day)",
+      "target_lambda": "arn:aws:lambda:ap-southeast-1:000000000000:function:ptxyz-s3-dq-validator",
+      "failed_entry_count": 0
+    },
+    "glue_catalog_s3_key": "glue-catalog/ptxyz_dw_catalog.json"
+  },
+  "data_warehouse": {
+    "dq": [
+      {
+        "dataset": "equipment_usage",
+        "source_rows": 1150,
+        "valid_rows": 1150,
+        "rejected_rows": 0,
+        "reject_file": "equipment_usage_rejected.csv"
+      },
+      {
+        "dataset": "production",
+        "source_rows": 1150,
+        "valid_rows": 1150,
+        "rejected_rows": 0,
+        "reject_file": "production_rejected.csv"
+      },
+      {
+        "dataset": "financial_transaction",
+        "source_rows": 1150,
+        "valid_rows": 1150,
+        "rejected_rows": 0,
+        "reject_file": "financial_transaction_rejected.csv"
+      }
+    ],
+    "table_counts": {
+      "staging.EquipmentUsage": 1150,
+      "staging.Production": 1150,
+      "staging.FinancialTransaction": 1150,
+      "dim.DimTime": 830,
+      "dim.DimSite": 30,
+      "dim.DimEquipment": 6,
+      "dim.DimMaterial": 5,
+      "dim.DimEmployee": 10,
+      "dim.DimShift": 3,
+      "dim.DimProject": 50,
+      "dim.DimAccount": 30,
+      "fact.FactEquipmentUsage": 1150,
+      "fact.FactProduction": 1150,
+      "fact.FactFinancialTransaction": 1150
+    },
+    "kpis": {
+      "avg_equipment_efficiency_pct": 95.61,
+      "total_operating_hours": 351667.0,
+      "total_downtime_hours": 16171.0,
+      "production_by_material_type": {
+        "Metal": {
+          "produced_volume": 243078.0,
+          "total_cost": 70851975.0
+        },
+        "Ore": {
+          "produced_volume": 63561.0,
+          "total_cost": 18613696.0
+        }
+      },
+      "total_budgeted_cost": 119532547.0,
+      "total_actual_cost": 127350159.0,
+      "total_variance_amount": -7817612.0
+    }
+  }
+}
