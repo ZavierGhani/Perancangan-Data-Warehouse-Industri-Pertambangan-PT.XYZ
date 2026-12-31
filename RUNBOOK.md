@@ -4,7 +4,8 @@
 - **NIM:** 2410817210014
 - **Institusi:** Universitas Lambung Mangkurat
 - **Mata Kuliah:** Business Intelligence / Data Warehouse
-- **Repositori Acuan:** https://github.com/sains-data/Perancangan-Data-Warehouse-Industri-Pertambangan-PT.XYZ
+- **Link Fork GitHub:** https://github.com/ZavierGhani/Perancangan-Data-Warehouse-Industri-Pertambangan-PT.XYZ
+- **Repositori Acuan (Upstream):** https://github.com/sains-data/Perancangan-Data-Warehouse-Industri-Pertambangan-PT.XYZ
 - **Tanggal Eksekusi & Verifikasi:** 2026
 
 ---
@@ -192,7 +193,11 @@ Seluruh langkah yang tertulis di `README.md` repositori acuan telah dipetakan se
   ```
 - **Amazon EventBridge (`ptxyz-daily-etl-schedule`):** Schedule `rate(1 day)`, target ARN `arn:aws:lambda:ap-southeast-1:000000000000:function:ptxyz-s3-dq-validator`, publikasi event `FailedEntryCount = 0`.
 
+![Bukti Simulasi Layanan AWS di LocalStack](screenshots/03_bukti_aws_localstack.png)
+
 ### 6.2 Bukti Validasi Otomatis (`outputs/validation_output.txt`)
+
+![Bukti Status Container Docker dan Validasi Otomatis 25/25 PASS](screenshots/01_validasi_otomatis_pass.png)
 
 ```text
 test_id category     test_name                                            expected_val actual_val   status
@@ -227,7 +232,11 @@ VALIDATION SUMMARY: 25/25 TESTS PASSED.
 ====================================================================
 ```
 
-### 6.3 Bukti Hasil 5 Operasi OLAP (`outputs/olap_output.txt`)
+### 6.3 Bukti Hasil 5 Operasi OLAP (`outputs/olap_output.txt`) & Ringkasan Dashboard BI
+
+![Dashboard Ringkasan Eksekutif BI PT. XYZ Mining Data Warehouse](screenshots/04_dashboard_bi_ptxyz.png)
+
+![Bukti Keluaran 5 Kueri OLAP](screenshots/02_hasil_query_olap.png)
 
 #### A. OLAP Slice: Operasional Alat Berat Region Kalimantan Tahun 2025
 ```text

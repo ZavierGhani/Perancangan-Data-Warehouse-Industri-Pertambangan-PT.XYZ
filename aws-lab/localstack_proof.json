@@ -1,0 +1,43 @@
+{
+  "endpoint": "http://localstack:4566",
+  "region": "ap-southeast-1",
+  "s3_bucket": "ptxyz-mining-datalake",
+  "s3_raw_objects": [
+    {
+      "key": "raw/dataset_alat_berat_dw.csv",
+      "size_bytes": 203458
+    },
+    {
+      "key": "raw/dataset_production.csv",
+      "size_bytes": 239571
+    },
+    {
+      "key": "raw/dataset_transaksi.csv",
+      "size_bytes": 214902
+    }
+  ],
+  "lambda": {
+    "function_name": "ptxyz-s3-dq-validator",
+    "arn": "arn:aws:lambda:ap-southeast-1:000000000000:function:ptxyz-s3-dq-validator",
+    "invoke_result": {
+      "statusCode": 200,
+      "status": "VALIDATED",
+      "bucket": "ptxyz-mining-datalake",
+      "checked_files_count": 3,
+      "files": [
+        "raw/dataset_alat_berat_dw.csv",
+        "raw/dataset_production.csv",
+        "raw/dataset_transaksi.csv"
+      ],
+      "message": "PT XYZ S3 landing files verified by LocalStack Lambda"
+    }
+  },
+  "eventbridge": {
+    "rule_name": "ptxyz-daily-etl-schedule",
+    "rule_arn": "arn:aws:events:ap-southeast-1:000000000000:rule/ptxyz-daily-etl-schedule",
+    "schedule": "rate(1 day)",
+    "target_lambda": "arn:aws:lambda:ap-southeast-1:000000000000:function:ptxyz-s3-dq-validator",
+    "failed_entry_count": 0
+  },
+  "glue_catalog_s3_key": "glue-catalog/ptxyz_dw_catalog.json"
+}
